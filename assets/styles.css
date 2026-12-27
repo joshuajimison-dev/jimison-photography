@@ -1,5 +1,5 @@
 /* Layout concept: one dark gallery where the photographs carry the color. One sans family at
-   natural spacing; mono only for coordinates. A single warm accent, taken from the oak frame,
+   natural spacing; mono only for coordinates. A single warm accent, taken from the wood frame,
    marks what is his: the current page, his places on the map, his tally. Spacing groups things;
    lines appear only where a form needs them. */
 :root {
@@ -176,15 +176,15 @@ dialog.viewer {
 }
 dialog.viewer[open] { display: grid; grid-template-columns: minmax(0, 1fr) var(--info); }
 dialog.viewer::backdrop { background: var(--black); }
-dialog.viewer[data-mode="gallery"], dialog.viewer[data-mode="oak"] { background: var(--wall); color: #161717; --mat: clamp(16px, 3.6vmin, 54px); }
+dialog.viewer[data-mode="gallery"], dialog.viewer[data-mode="maple"] { background: var(--wall); color: #161717; --mat: clamp(16px, 3.6vmin, 54px); }
 dialog.viewer[data-mode="gallery"] { --fw: clamp(9px, 1.2vmin, 15px); }
-dialog.viewer[data-mode="oak"] { --fw: clamp(12px, 1.8vmin, 22px); }
+dialog.viewer[data-mode="maple"] { --fw: clamp(12px, 1.8vmin, 22px); }
 .viewer-sig { position: absolute; z-index: 3; top: max(18px, env(safe-area-inset-top, 0px)); left: max(22px, var(--gutter-l)); width: clamp(92px, 8vw, 120px); }
 .viewer-stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; min-height: 0; min-width: 0; padding: var(--top) var(--space) var(--space); overflow: hidden; }
 .mount { position: relative; flex: none; padding: var(--mat); border: var(--fw) solid transparent; background: transparent padding-box; transition: padding .7s cubic-bezier(.2,.7,.2,1), border-width .7s cubic-bezier(.2,.7,.2,1), background-color .7s ease, box-shadow .7s ease; }
-dialog.viewer[data-mode="gallery"] .mount, dialog.viewer[data-mode="oak"] .mount { background-color: #fbfaf7; box-shadow: 0 2px 3px rgba(0,0,0,.16), 0 34px 60px -30px rgba(0,0,0,.55), inset 0 3px 9px rgba(0,0,0,.16); }
+dialog.viewer[data-mode="gallery"] .mount, dialog.viewer[data-mode="maple"] .mount { background-color: #fbfaf7; box-shadow: 0 2px 3px rgba(0,0,0,.16), 0 34px 60px -30px rgba(0,0,0,.55), inset 0 3px 9px rgba(0,0,0,.16); }
 dialog.viewer[data-mode="gallery"] .mount { border-image: url("frame-black.svg") 30 stretch; }
-dialog.viewer[data-mode="oak"] .mount { border-image: url("frame-oak.svg") 30 stretch; }
+dialog.viewer[data-mode="maple"] .mount { border-image: url("frame-maple.svg") 30 stretch; }
 .mount img {
   display: block; width: auto; height: auto; object-fit: contain; opacity: 0;
   max-width: calc(100vw - var(--info) - 2 * var(--space) - 2 * (var(--mat) + var(--fw)));
@@ -194,7 +194,7 @@ dialog.viewer[data-mode="oak"] .mount { border-image: url("frame-oak.svg") 30 st
 .mount img.is-ready { opacity: 1; }
 .mount img.is-swapping { opacity: 0; transition: none; }
 dialog.viewer:focus { outline: none; }
-dialog.viewer[data-mode="gallery"] .mount img, dialog.viewer[data-mode="oak"] .mount img { box-shadow: 0 0 0 1px rgba(0,0,0,.07); }
+dialog.viewer[data-mode="gallery"] .mount img, dialog.viewer[data-mode="maple"] .mount img { box-shadow: 0 0 0 1px rgba(0,0,0,.07); }
 .viewer-modes { display: flex; align-items: center; gap: 8px; min-height: 28px; }
 .viewer-modes button { width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; display: grid; place-items: center; transition: box-shadow .25s; }
 .viewer-modes button span { width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; transition: transform .2s; }
@@ -202,13 +202,17 @@ dialog.viewer[data-mode="gallery"] .mount img, dialog.viewer[data-mode="oak"] .m
 .viewer-modes button[aria-checked="true"] { box-shadow: 0 0 0 1px currentColor; }
 .viewer-modes [data-mode="open"] span { background: var(--wash); border: 1px solid currentColor; }
 .viewer-modes [data-mode="gallery"] span { background: #fff; border: 4px solid #151515; }
-.viewer-modes [data-mode="oak"] span { background: #fff; border: 4px solid #c9a476; }
+.viewer-modes [data-mode="maple"] span { background: #fff; border: 4px solid #e3c4a4; }
 .viewer-info { display: flex; flex-direction: column; gap: 10px; padding: 84px max(28px, var(--gutter-r)) 28px 8px; overflow-y: auto; }
 .viewer-title { margin-bottom: 8px; font-size: 30px; font-weight: 300; line-height: 1.15; }
 .viewer-location { font-size: 14px; opacity: .72; }
 .viewer-coords { font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; opacity: .72; }
 .viewer-story { margin-top: 14px; font-size: 15px; opacity: .9; }
-.viewer-inquire { margin-top: auto; align-self: start; font-size: 14px; border-bottom: 1px solid currentColor; text-decoration: none; }
+.viewer-print, .viewer-inquire { align-self: start; font-size: 14px; border-bottom: 1px solid currentColor; text-decoration: none; }
+.viewer-print { margin-top: auto; font-size: 16px; }
+.viewer-print[hidden] { display: none; }
+.viewer-inquire { margin-top: auto; }
+.viewer-print:not([hidden]) + .viewer-inquire { margin-top: 6px; border-bottom-color: transparent; opacity: .72; }
 .viewer-controls { display: flex; gap: 2px; position: absolute; top: max(12px, env(safe-area-inset-top, 0px)); right: max(16px, var(--gutter-r)); z-index: 3; }
 .viewer-controls button { min-width: 44px; height: 44px; padding: 0 10px; border: 0; background: none; color: inherit; font: inherit; font-size: 15px; cursor: pointer; opacity: .7; transition: opacity .2s; }
 .viewer-controls button:hover, .viewer-controls button:focus-visible { opacity: 1; }
@@ -421,6 +425,37 @@ form.inquiry { display: grid; grid-template-columns: 1fr 1fr; gap: 28px clamp(16
 }
 .bio-book .record { padding-top: clamp(80px, 10vw, 150px); }
 
+/* Prints: a gallery wall in daylight. Each photo hangs in the black frame and white mat from the
+   viewer; a row shares one photo height, because every frame takes the same fixed margin (--edge)
+   and the photos split what is left by their shapes. */
+body.wall { background: #f2f1ed; color: #161717; color-scheme: light; }
+/* The top bar is solid here, so frames slide under it instead of through the signature. */
+.wall .site-header { background: #f2f1ed; }
+.is-scrolled .wall .site-header.on-light .site-nav { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0; }
+.wall .page-head { padding-bottom: clamp(28px, 4vw, 52px); }
+.prints-lead { margin-top: clamp(12px, 1.4vw, 20px); font-size: var(--lead); font-weight: 300; line-height: 1.32; color: #4c4f4d; }
+.prints { --fw: clamp(9px, .95vw, 14px); --mat: clamp(16px, 2.4vw, 38px); --edge: calc(2 * (var(--fw) + var(--mat))); display: grid; gap: clamp(64px, 8vw, 128px); padding-bottom: clamp(80px, 10vw, 150px); }
+.print-row { display: flex; align-items: flex-start; gap: clamp(28px, 4.4vw, 72px); }
+.print-row.is-lead { max-width: 1180px; }
+.print { flex: var(--ar) 1 var(--edge); min-width: 0; margin: 0; }
+.print-frame {
+  display: block; width: 100%; padding: var(--mat); border: var(--fw) solid transparent; border-image: url("frame-black.svg") 30 stretch;
+  background: #fbfaf7 padding-box; box-shadow: 0 2px 3px rgba(0,0,0,.16), 0 34px 60px -30px rgba(0,0,0,.5), inset 0 3px 9px rgba(0,0,0,.14); cursor: zoom-in;
+}
+.print-frame img { box-shadow: 0 0 0 1px rgba(0,0,0,.07); }
+.print figcaption { margin-top: clamp(20px, 2vw, 30px); }
+.print h2 { font-size: clamp(21px, 1.75vw, 27px); font-weight: 400; line-height: 1.2; }
+.print figcaption p { margin-top: 4px; font-size: 14px; line-height: 1.45; color: #5b5e5c; }
+.print-order { display: inline-block; margin-top: 14px; padding-bottom: 2px; border-bottom: 1px solid currentColor; font-size: 15px; text-decoration: none; transition: color .2s; }
+.print-order:hover { color: #7a5c33; }
+.prints-notes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(24px, 3.4vw, 56px); padding-bottom: clamp(72px, 9vw, 130px); }
+.prints-notes h2 { font-size: 17px; font-weight: 500; line-height: 1.3; }
+.prints-notes p { margin-top: 8px; font-size: 15px; line-height: 1.55; color: #4c4f4d; }
+.wall :focus-visible { outline-color: #7a5c33; }
+.wall .site-footer { color: #5b5e5c; }
+.wall .site-footer a:hover { color: #161717; }
+.wall dialog.viewer { color-scheme: dark; }
+
 /* Footer */
 .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding-top: 40px; padding-bottom: 32px; font-size: 13px; color: var(--muted); }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
@@ -437,6 +472,10 @@ form.inquiry { display: grid; grid-template-columns: 1fr 1fr; gap: 28px clamp(16
   .tally-row { grid-template-columns: minmax(0, 1fr); }
   .tally { gap: 8px 10px; }
   .shot-row { flex-direction: column; width: 100%; }
+  .print-row { flex-direction: column; align-items: stretch; gap: 56px; }
+  .print { flex: none; }
+  .prints { gap: 56px; }
+  .prints-notes { grid-template-columns: minmax(0, 1fr); }
   .shot { flex: none; }
   .gallery { padding-top: 124px; }
   .strip-track { height: clamp(220px, calc(100svh - 250px), 110vw); }
@@ -454,7 +493,8 @@ form.inquiry { display: grid; grid-template-columns: 1fr 1fr; gap: 28px clamp(16
   dialog.viewer[open] { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
   .mount img { max-height: calc(54dvh - var(--modes) - 2 * (var(--mat) + var(--fw))); }
   .viewer-info { padding: 18px max(16px, var(--gutter-r)) max(20px, env(safe-area-inset-bottom, 0px)) max(16px, var(--gutter-l)); gap: 6px; max-height: 42dvh; }
-  .viewer-inquire { margin-top: 10px; }
+  .viewer-print, .viewer-inquire { margin-top: 10px; }
+  .viewer-print:not([hidden]) + .viewer-inquire { margin-top: 2px; }
   .viewer-title { font-size: 24px; margin-bottom: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {

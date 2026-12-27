@@ -146,6 +146,7 @@
   var lumaBehind = function (el) {
     var r = el.getBoundingClientRect();
     if (!r.width || !r.height) return 0;
+    if (document.body.classList.contains('wall')) return 1; // the Prints wall has a solid light top bar
     var hit = photoBehind(el, r);
     if (!hit) return 0; // the dark page itself
     return lumaOf(hit.img, r) * (1 - hit.dim);
@@ -348,9 +349,36 @@
     if (e.target.tagName === 'IMG') e.preventDefault();
   });
 
+  // Prints for sale. Paste a photo's Dot Press address between its quotes and "Order a print" appears
+  // for it in the viewer and on the Prints page; leave it empty and visitors can ask about it instead.
+  var PRINTS = {
+    'JJ-008': '', // Algae Bloom
+    'JJ-012': '', // I Call Island
+    'JJ-046': '', // Namesake
+    'JJ-013': '', // The Sea Took the Rest
+    'JJ-048': '', // Circling Back
+    'JJ-006': '', // Right of Way
+    'JJ-027': '', // Do Not Disturb
+    'JJ-040': '', // Island Hopping
+    'JJ-023': '', // Tomorrow's Catch
+    'JJ-041': '' // Last Boat Out
+  };
+  var setOrder = function (a, id) {
+    a.href = PRINTS[id];
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = 'Order a print';
+    a.onclick = function () { // counted in GoatCounter, so it shows which photos people want
+      if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'order-' + id, title: 'Order a print: ' + id, event: true });
+    };
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-print]'), function (a) {
+    if (PRINTS[a.dataset.print]) setOrder(a, a.dataset.print);
+  });
+
   // Photo viewer, shared by the gallery, collection pages and the world map. It opens on black,
   // then the screen washes into a soft version of the photo's own color. The circles under the
-  // photo switch to a gallery wall with a black or oak frame, which holds while browsing.
+  // photo switch to a gallery wall with a black or maple frame, which holds while browsing.
   var viewer = document.getElementById('viewer');
   if (viewer) {
     var triggers = Array.prototype.slice.call(document.querySelectorAll('[data-photo]'));
@@ -464,6 +492,12 @@
     landscapeQuery.addEventListener('change', screenChanged);
     window.addEventListener('resize', fullContrast);
 
+    // The order link sits just above the inquiry link, for photos that have one.
+    var order = document.createElement('a');
+    order.className = 'viewer-print';
+    order.hidden = true;
+    $('.viewer-inquire').parentNode.insertBefore(order, $('.viewer-inquire'));
+
     var show = function (i, quiet) {
       index = (i + items.length) % items.length;
       var d = items[index].dataset;
@@ -484,11 +518,13 @@
       $('.viewer-story').textContent = d.story || '';
       $('.viewer-story').hidden = !d.story;
       $('.viewer-inquire').href = 'contact.html#' + d.photo;
+      order.hidden = !PRINTS[d.photo];
+      if (PRINTS[d.photo]) setOrder(order, d.photo);
     };
     triggers.forEach(function (t) {
       t.addEventListener('click', function () {
         show(items.findIndex(function (it) { return it.dataset.photo === t.dataset.photo; }), true);
-        setMode('open');
+        setMode(t.dataset.open || 'open'); // the Prints page opens each photo already framed
         tint('#050606', '#ffffff');
         // Its signature starts white on the black, then turns black as the light wash comes in.
         $('.viewer-sig').classList.remove('on-light');
