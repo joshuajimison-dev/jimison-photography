@@ -352,14 +352,14 @@
   // Prints for sale. Paste a photo's Dot Press address between its quotes and "Order a print" appears
   // for it in the viewer and on the Prints page; leave it empty and visitors can ask about it instead.
   var PRINTS = {
-    'JJ-008': '', // Algae Bloom
-    'JJ-046': '', // Namesake
-    'JJ-048': '', // Circling Back
-    'JJ-006': '', // Right of Way
-    'JJ-052': '', // Happy Hour
-    'JJ-049': '', // Window Shopping (Color)
-    'JJ-050': '', // Window Shopping (Black and White)
-    'JJ-040': '' // Island Hopping
+    'JJ-008': 'https://www.levelframes.com/frames/prints/algae-bloom', // Algae Bloom
+    'JJ-046': 'https://www.levelframes.com/frames/prints/namesake', // Namesake
+    'JJ-048': 'https://www.levelframes.com/frames/prints/circling-back', // Circling Back
+    'JJ-006': 'https://www.levelframes.com/frames/prints/right-of-way', // Right of Way
+    'JJ-052': 'https://www.levelframes.com/frames/prints/happy-hour-3a7c49f3-9c80-4044-9910-85910b723880', // Happy Hour
+    'JJ-049': 'https://www.levelframes.com/frames/prints/window-shopping', // Window Shopping (Color)
+    'JJ-050': 'https://www.levelframes.com/frames/prints/window-shopping-b-w', // Window Shopping (Black and White)
+    'JJ-040': 'https://www.levelframes.com/frames/prints/island-hopping' // Island Hopping
   };
   var setOrder = function (a, id) {
     a.href = PRINTS[id];
