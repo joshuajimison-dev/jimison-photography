@@ -353,15 +353,13 @@
   // for it in the viewer and on the Prints page; leave it empty and visitors can ask about it instead.
   var PRINTS = {
     'JJ-008': '', // Algae Bloom
-    'JJ-012': '', // I Call Island
     'JJ-046': '', // Namesake
-    'JJ-013': '', // The Sea Took the Rest
     'JJ-048': '', // Circling Back
     'JJ-006': '', // Right of Way
-    'JJ-027': '', // Do Not Disturb
-    'JJ-040': '', // Island Hopping
-    'JJ-023': '', // Tomorrow's Catch
-    'JJ-041': '' // Last Boat Out
+    'JJ-052': '', // Happy Hour
+    'JJ-049': '', // Window Shopping (Color)
+    'JJ-050': '', // Window Shopping (Black and White)
+    'JJ-040': '' // Island Hopping
   };
   var setOrder = function (a, id) {
     a.href = PRINTS[id];

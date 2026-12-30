@@ -436,7 +436,8 @@ body.wall { background: #f2f1ed; color: #161717; color-scheme: light; }
 .prints-lead { margin-top: clamp(12px, 1.4vw, 20px); font-size: var(--lead); font-weight: 300; line-height: 1.32; color: #4c4f4d; }
 .prints { --fw: clamp(9px, .95vw, 14px); --mat: clamp(16px, 2.4vw, 38px); --edge: calc(2 * (var(--fw) + var(--mat))); display: grid; gap: clamp(64px, 8vw, 128px); padding-bottom: clamp(80px, 10vw, 150px); }
 .print-row { display: flex; align-items: flex-start; gap: clamp(28px, 4.4vw, 72px); }
-.print-row.is-lead { max-width: 1180px; }
+.print-row.is-lead, .print-row.is-last { width: min(100%, 1180px); }
+.print-row.is-last { justify-self: end; }
 .print { flex: var(--ar) 1 var(--edge); min-width: 0; margin: 0; }
 .print-frame {
   display: block; width: 100%; padding: var(--mat); border: var(--fw) solid transparent; border-image: url("frame-black.svg") 30 stretch;
